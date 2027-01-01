@@ -38,6 +38,32 @@ https://govisually.com/free-tools/packaging-mcp/mcp
 
 Try asking “What does the open jar on my face cream mean? Cite the issuer and review date.” For a comparison, ask “Compare food label references in Canada and the US. Which topics have gaps?”
 
+## Look up codes and saved records
+
+Use `query` for public codes. GHS4, GHS 04 and GHS-04 all resolve to GHS04 (Gas Cylinder). For a saved record, pass only `id` with the returned `recordId` or a legacy key. For example, `{"id":"ghs4"}` retrieves the historical Skull and Crossbones record, GHS06. The response retains `id` for v1 clients. Prefer `recordId` for new integrations. Never infer codes from record keys.
+
+If the result is `needs_clarification`, ask for a single code or scheme. A parent certification with a `variant` still requires the specific claim to be verified. Hazard artwork provenance and the destination's regulatory basis are separate fields.
+
+## Check a retail beverage
+
+Pass known details to `generate_checklist`, `get_market_regulations` or `compare_markets`. For example, a single Australian beer can can be checked with the following input.
+
+```json
+{
+  "market": "Australia",
+  "product": "beverages",
+  "subtype": "beer",
+  "volumeMl": 375,
+  "abvPercent": 4.8,
+  "packLevel": "single",
+  "salesChannel": "retail",
+  "state": "NSW",
+  "effectiveDate": "2027-01-01"
+}
+```
+
+Read `subtypeStatus` and `missingInputs` first. Australia and New Zealand include selected alcohol checks with dated references, conditions and measurement criteria. The capacity refers to the individual unit. Check outer packs separately. Follow `relatedSymbols` for issuer routes. Obtain a print-size proof to verify geometry and colour. Other markets can return broad food sources with no alcohol determination.
+
 ## JSON API
 
 [Browse v1 operations, market names and input schemas](https://govisually.com/free-tools/packaging-mcp/api/v1). POST a JSON object to an operation or use GET with individual parameters. Repeat `markets` for a comparison. JSON request bodies are limited to 32 KiB. On HTTP 429, wait for the Retry-After interval.

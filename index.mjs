@@ -5,10 +5,10 @@ import { tools } from "./tools.mjs";
 const endpoint = "https://govisually.com/free-tools/packaging-mcp/api/v1/";
 serveStdio(() => {
   const server = new McpServer(
-    { name: "govisually-packaging", version: "1.0.1" },
+    { name: "govisually-packaging", version: "1.1.0" },
     {
       instructions:
-        "Cite the source and review date. Respect scope and missing coverage. No compliance decisions or artwork licences.",
+        "Use query for public codes and id for saved record keys. Report missing inputs. Cite the source and review date. Respect scope and missing coverage. No compliance decisions or artwork licences.",
     },
   );
   for (const [name, [description, inputSchema]] of Object.entries(tools)) {
