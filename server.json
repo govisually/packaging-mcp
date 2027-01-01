@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.govisually/packaging-mcp",
+  "title": "GoVisually Packaging",
+  "description": "Identify packaging marks, locate artwork terms and compare labelling sources by market.",
+  "repository": {
+    "url": "https://github.com/govisually/packaging-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://govisually.com/free-tools/packaging-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://govisually.com/free-tools/packaging-mcp/mcp"
+    }
+  ]
+}
