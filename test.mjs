@@ -23,6 +23,13 @@ test("local client discovers only the six read-only operations", async () => {
     );
     for (const t of listed.tools) {
       assert.ok(t.annotations.readOnlyHint);
+      for (const field of ["query", "description"]) {
+        const prop = t.inputSchema.properties?.[field];
+        if (!prop) continue;
+        assert.equal(prop.pattern, undefined);
+        assert.ok(tools[t.name][1].safeParse({ [field]: "食品" }).success);
+        assert.ok(!tools[t.name][1].safeParse({ [field]: "!" }).success);
+      }
       assert.ok(
         !tools[t.name][1].safeParse({ query: "PAP 22", url: "example" })
           .success,

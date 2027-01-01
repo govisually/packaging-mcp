@@ -5,7 +5,7 @@ import { tools } from "./tools.mjs";
 const endpoint = "https://govisually.com/free-tools/packaging-mcp/api/v1/";
 serveStdio(() => {
   const server = new McpServer(
-    { name: "govisually-packaging", version: "1.0.0" },
+    { name: "govisually-packaging", version: "1.0.1" },
     {
       instructions:
         "Cite the source and review date. Respect scope and missing coverage. No compliance decisions or artwork licences.",

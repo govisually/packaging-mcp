@@ -5,7 +5,11 @@ const query = z
   .trim()
   .min(1)
   .max(150)
-  .regex(/[\p{L}\p{N}℮]/u);
+  // Keep Unicode validation local. JSON Schema can't express the Unicode flag.
+  .refine(
+    (text) => /[\p{L}\p{N}℮]/u.test(text),
+    "Include a letter, number or ℮ symbol.",
+  );
 const market = z
   .string()
   .trim()
