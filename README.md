@@ -2,16 +2,20 @@
 
 Look up a mark on a pack, follow artwork permission routes or compare label research across destinations. [Try three lookups without installing anything](https://govisually.com/free-tools/packaging-mcp).
 
+## Upgrading from 1.x
+
+Version 2 requires a verified email. Existing hosted connectors set up with no authentication need to reconnect using OAuth. The six operations and JSON API v1 paths remain available. API and local adapter users need to supply a free key.
+
 ## Connect an assistant
 
-Use this hosted Streamable HTTP endpoint with no authentication. No local install or API key is needed.
+Use this hosted Streamable HTTP endpoint with OAuth. [Verify your email](https://govisually.com/free-tools/packaging-mcp#access) for a free 90-day key. Enter it only on GoVisually’s connection page. For local stdio, set `GV_PACKAGING_API_KEY` in the connector environment. Never paste a key into chat or commit it to version control.
 
 ```text
 https://govisually.com/free-tools/packaging-mcp/mcp
 ```
 
 - In [Claude](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities), open **Customize › Connectors › Add › Custom**, choose Web, enter GoVisually Packaging and paste the endpoint.
-- In [ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), open **Settings › Apps › Create**. Add the endpoint, choose **No authentication** and enable the app for your chat. Availability depends on your account and workspace.
+- In [ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), open **Settings › Apps › Create**. Add the endpoint, choose **OAuth** and enable the app for your chat. Availability depends on your account and workspace.
 - In VS Code, add this entry to the servers object in `.vscode/mcp.json`, then start the server.
 
 ```json
@@ -70,9 +74,14 @@ Read `subtypeStatus` and `missingInputs` first. Australia and New Zealand includ
 
 ```sh
 curl -fsS https://govisually.com/free-tools/packaging-mcp/api/v1/generate_checklist \
+  -H "Authorization: Bearer $GV_PACKAGING_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"market":"Canada","product":"cosmetics"}'
 ```
+
+For a specific US provision use `get_market_regulations` with `{"market":"US","section":"21 CFR 101.9"}`. This returns the matching indexed section. Confirm the scope and publication date before relying on the result.
+
+HTTP 401 means a valid key is required. If verification is unavailable the server returns 503. To retire a key, send it as the `token` form field in a POST to `https://lead.apps.govisually.co/packaging/revoke`. This also disables associated MCP credentials.
 
 ## Interpret the results
 
@@ -84,7 +93,7 @@ curl -fsS https://govisually.com/free-tools/packaging-mcp/api/v1/generate_checkl
 
 ## Optional local stdio adapter
 
-Use Node.js 22.13 or later. Clone this repository and run `npm ci --ignore-scripts` followed by `npm test`. Add the following to a client that supports local MCP servers, adjusting the absolute path.
+Use Node.js 22.13 or later. Configure the connector process with GV_PACKAGING_API_KEY using your client’s private environment settings. Clone this repository and run `npm ci --ignore-scripts` followed by `npm test`. Add the following to a client that supports local MCP servers, adjusting the absolute path.
 
 ```json
 {
@@ -101,6 +110,6 @@ The local adapter forwards validated tool arguments to the fixed hosted API over
 
 ## Data handling
 
-Send only short, non-confidential lookup terms. An assistant may send tool arguments on your behalf. The service counts operations, coverage and recognised categories using a rotating network identifier where available. Tool analytics omit raw arguments. Requests may also appear in ordinary web infrastructure logs. Review your assistant’s privacy settings before connecting.
+GoVisually uses the email address you submit to deliver access. Newsletters are optional. Send only short, non-confidential lookup terms. An assistant may send tool arguments on your behalf. The service counts operations, coverage and recognised categories using a rotating network identifier where available. Tool analytics omit raw arguments. Requests may also appear in ordinary web infrastructure logs. Review your assistant’s privacy settings before connecting.
 
 [Symbol library](https://govisually.com/free-tools/packaging-logos) · [Regulation directory](https://govisually.com/free-tools/packaging-regulations) · [GoVisually](https://govisually.com)

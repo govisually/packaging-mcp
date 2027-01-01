@@ -12,6 +12,12 @@ test("local client discovers only the six read-only operations", async () => {
     await client.connect(
       new StdioClientTransport({
         command: process.execPath,
+        env: {
+          GV_PACKAGING_API_KEY:
+            process.env.LIVE === "1"
+              ? process.env.GV_PACKAGING_API_KEY || ""
+              : "",
+        },
         args: [fileURLToPath(new URL("index.mjs", import.meta.url))],
       }),
     );
@@ -37,6 +43,15 @@ test("local client discovers only the six read-only operations", async () => {
       );
     }
     assert.equal(manifest.remotes[0].url, manifest.websiteUrl + "/mcp");
+    if (process.env.LIVE !== "1") {
+      const result = await client.callTool({
+        name: "find_artwork",
+        arguments: { query: "PAP 22" },
+      });
+      assert.equal(result.isError, true);
+      assert.match(result.content[0].text, /Verify your email/);
+      assert.equal(result.structuredContent, undefined);
+    }
     if (process.env.LIVE === "1") {
       for (const [args, code] of [
         [{ query: "GHS4", market: "EU" }, "GHS04"],

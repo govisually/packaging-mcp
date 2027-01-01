@@ -103,8 +103,19 @@ export const tools = {
     z.strictObject({ description: query, market: market.optional() }),
   ],
   get_market_regulations: [
-    "List relevant rule guides and authorities for a market. Optional product category. Missing coverage does not mean no rules apply.",
-    z.strictObject({ market, product: product.optional(), ...context }),
+    "List relevant rule guides and authorities for a market. Use section for a specific US citation, e.g. 21 CFR 101.9. Missing coverage does not mean no rules apply.",
+    z.strictObject({
+      market,
+      product: product.optional(),
+      section: z
+        .string()
+        .trim()
+        .min(1)
+        .max(40)
+        .optional()
+        .describe("Exact US citation, for example 21 CFR 101.9"),
+      ...context,
+    }),
   ],
   compare_markets: [
     "Compare source coverage for one product in two to four distinct markets. Does not determine legal equivalence.",
@@ -120,6 +131,17 @@ export const tools = {
   ],
   generate_checklist: [
     "For AU/NZ alcohol supply subtype, packLevel, volumeMl, abvPercent, salesChannel and effectiveDate when known. Build a research checklist with traceable sources for a product and destination market. Never certifies compliance.",
-    z.strictObject({ market, product, ...context }),
+    z.strictObject({
+      market,
+      product,
+      section: z
+        .string()
+        .trim()
+        .min(1)
+        .max(40)
+        .optional()
+        .describe("Exact US citation, for example 21 CFR 101.9"),
+      ...context,
+    }),
   ],
 };
